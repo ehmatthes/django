@@ -441,3 +441,20 @@ def execute_from_command_line(argv=None):
     """Run a ManagementUtility."""
     utility = ManagementUtility(argv)
     utility.execute()
+
+
+
+
+
+"""POC to alias `django` to `python manage.py`.
+
+Not really an alias; the actual goal is to just be able to run all commands
+using the `django` command.
+- `python manage.py check` -> `django check`
+- `python manage.py deploy --automate-all` -> `django deploy --automate-all`
+"""
+def execute_from_command_line_modified(argv=None):
+    """Define SETTINGS_MODULE, then call standard execute_from_command_line().
+    """
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "blog.settings")
+    execute_from_command_line(argv)

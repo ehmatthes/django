@@ -43,6 +43,7 @@ bcrypt = ["bcrypt>=4.1.1"]
 
 [project.scripts]
 django-admin = "django.core.management:execute_from_command_line"
+django = "django.core.management:execute_from_command_line_modified"
 
 [project.urls]
 Homepage = "https://www.djangoproject.com/"
