@@ -457,4 +457,5 @@ def execute_from_command_line_modified(argv=None):
     """Define SETTINGS_MODULE, then call standard execute_from_command_line().
     """
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "blog.settings")
+    sys.path.insert(0, os.getcwd())
     execute_from_command_line(argv)
