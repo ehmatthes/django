@@ -452,10 +452,23 @@ Not really an alias; the actual goal is to just be able to run all commands
 using the `django` command.
 - `python manage.py check` -> `django check`
 - `python manage.py deploy --automate-all` -> `django deploy --automate-all`
+
+This should maybe be done conditionally, so django-admin commands are passed through,
+and manage.py commands have the setup that's normally done in manage.py?
 """
 def execute_from_command_line_modified(argv=None):
     """Define SETTINGS_MODULE, then call standard execute_from_command_line().
     """
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "blog.settings")
+    # Add cwd to path, so a module like `<project-name>.settings` can be reached.
     sys.path.insert(0, os.getcwd())
+
+    # Copy DJANGO_SETTINGS_MODULE line from manage.py to here.
+    # DEV: If manage.py not found at top level, look one level lower.
+    from pathlib import Path
+    path_manage_py = Path("manage.py")
+    if path_manage_py.exists():
+        lines = path_manage_py.read_text().splitlines()
+        settings_line = [l for l in lines if "DJANGO_SETTINGS_MODULE" in l][0]
+        eval(settings_line)
+        # os.environ.setdefault("DJANGO_SETTINGS_MODULE", "blog.settings")
     execute_from_command_line(argv)
