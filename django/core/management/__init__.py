@@ -465,10 +465,18 @@ def execute_from_command_line_modified(argv=None):
     # Copy DJANGO_SETTINGS_MODULE line from manage.py to here.
     # DEV: If manage.py not found at top level, look one level lower.
     from pathlib import Path
+    import re
+
     path_manage_py = Path("manage.py")
     if path_manage_py.exists():
-        lines = path_manage_py.read_text().splitlines()
-        settings_line = [l for l in lines if "DJANGO_SETTINGS_MODULE" in l][0]
-        eval(settings_line)
-        # os.environ.setdefault("DJANGO_SETTINGS_MODULE", "blog.settings")
+        re_settings_module = r'os.environ.setdefault\("DJANGO_SETTINGS_MODULE", "(.*)"\)'
+        m = re.search(re_settings_module, path_manage_py.read_text())
+        if m:
+            settings_module = m.group(1)
+            os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
+
+
+        # lines = path_manage_py.read_text().splitlines()
+        # settings_line = [l for l in lines if "DJANGO_SETTINGS_MODULE" in l][0]
+        # eval(settings_line)
     execute_from_command_line(argv)
