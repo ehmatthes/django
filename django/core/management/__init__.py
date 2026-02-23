@@ -462,7 +462,7 @@ def execute_from_command_line_modified(argv=None):
     # Add cwd to path, so a module like `<project-name>.settings` can be reached.
     sys.path.insert(0, os.getcwd())
 
-    # Copy DJANGO_SETTINGS_MODULE line from manage.py to here.
+    # Get DJANGO_SETTINGS_MODULE from manage.py.
     # DEV: If manage.py not found at top level, look one level lower.
     from pathlib import Path
     import re
@@ -474,9 +474,6 @@ def execute_from_command_line_modified(argv=None):
         if m:
             settings_module = m.group(1)
             os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
-
-
-        # lines = path_manage_py.read_text().splitlines()
-        # settings_line = [l for l in lines if "DJANGO_SETTINGS_MODULE" in l][0]
-        # eval(settings_line)
+    
+    # Hand off to standard `execute_from_command_line()`.
     execute_from_command_line(argv)
